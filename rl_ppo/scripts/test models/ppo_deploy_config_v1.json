@@ -1,0 +1,18 @@
+{
+  "num_beams": 108,
+  "obs_dim": 110,
+  "lidar_clip": 10.0,
+  "max_speed": 6.0,
+  "min_speed": 1.5,
+  "max_steer": 0.4189,
+  "lidar_fov_rad": 4.7,
+  "sim_timestep": 0.05,
+  "control_rate_hz": 20.0,
+  "norm_obs": false,
+  "source_model": "final.pt",
+  "act_dim": 2,
+  "hidden": 64,
+  "opset": 17,
+  "parity_max_abs_diff": 2.5779008865356445e-06,
+  "note": "Consumed by ppo_deploy_node.py on the car. Every scaling constant here should match F1TenthDynamicObstacleWrapper in the training notebook, not be retyped by hand."
+}
