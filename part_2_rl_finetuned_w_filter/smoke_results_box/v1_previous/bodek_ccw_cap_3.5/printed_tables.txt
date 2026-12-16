@@ -1,0 +1,38 @@
+##### bodek_ccw_cap_3.5
+
+######## PRIMARY: FT-filter + filter ON  vs  FT-control + filter ON  (same FT budget; paired by start position)
+condition                  dir   n |    coll F/C  p_McN  p_Fis |   meanV F/C      p |   cfP/s F/C      p |    interv F/C      p |   stall F/C | F better on
+bodek_ccw                  ccw   8 |  0.00/0.00   1.000  1.000 |  2.00/1.84   0.094 |  0.56/0.54   0.391 |  0.420/0.478   0.016 |  0.12/0.25  | cfP/s
+bodek_ccw_opp              ccw   8 |  0.00/0.00   1.000  1.000 |  1.96/1.87   0.125 |  0.68/0.55   0.008 |  0.459/0.483   0.406 |  0.12/0.25  | cfP/s
+ALL_UNSEEN ccw (pooled)         16 |  0.00/0.00   1.000  1.000 |  1.98/1.86   0.013 |  0.61/0.55   0.006 |  0.440/0.480   0.016 |  0.12/0.25  | cfP/s
+F = FT-filter, C = FT-control (both with the runtime AEB filter ON). coll = collision rate, meanV = mean speed m/s, cfP/s = collision-free progress per second, interv = share of decisions where the AEB lowered the speed, stall = share of episodes with mean speed < 1.0 m/s. p: two-sided exact tests (McNemar / Fisher for collisions, paired sign-flip permutation for the rest). With few start positions p-values cannot get small (n=4 -> min p 0.125).
+
+######## all arms per condition
+
+== bodek_ccw   [direction: ccw]
+rank arm                    n |  coll  meanV | stall  cfP/s   laps wrong clean interv  coll CI95
+   4 ftcontrol_filterOFF    8 |  1.00   3.31 |  0.00   0.00   0.41  0.00  0.00  0.000  [0.68, 1.00]
+   2 ftcontrol_filterON     8 |  0.00   1.84 |  0.25   0.54   0.43  0.00  0.00  0.478  [0.00, 0.32]  (slow)
+   4 ftfilter_filterOFF     8 |  1.00   3.29 |  0.00   0.00   0.44  0.00  0.00  0.000  [0.68, 1.00]
+   1 ftfilter_filterON      8 |  0.00   2.00 |  0.12   0.56   0.45  0.00  0.00  0.420  [0.00, 0.32]  (slow)
+   4 scratch_filterOFF      8 |  1.00   3.31 |  0.00   0.00   0.39  0.00  0.00  0.000  [0.68, 1.00]
+   3 scratch_filterON       8 |  0.00   1.94 |  0.25   0.52   0.42  0.00  0.00  0.448  [0.00, 0.32]  (slow)
+
+== bodek_ccw_opp   [direction: ccw]
+rank arm                    n |  coll  meanV | stall  cfP/s   laps wrong clean interv  coll CI95
+   4 ftcontrol_filterOFF    8 |  1.00   3.31 |  0.00   0.00   0.38  0.00  0.00  0.000  [0.68, 1.00]
+   3 ftcontrol_filterON     8 |  0.00   1.87 |  0.25   0.55   0.44  0.00  0.00  0.483  [0.00, 0.32]  (slow)
+   4 ftfilter_filterOFF     8 |  1.00   3.32 |  0.00   0.00   0.42  0.00  0.00  0.000  [0.68, 1.00]
+   1 ftfilter_filterON      8 |  0.00   1.96 |  0.12   0.68   0.54  0.00  0.00  0.459  [0.00, 0.32]  (slow)
+   4 scratch_filterOFF      8 |  1.00   3.27 |  0.00   0.00   0.41  0.00  0.00  0.000  [0.68, 1.00]
+   2 scratch_filterON       8 |  0.00   1.96 |  0.25   0.58   0.47  0.00  0.00  0.445  [0.00, 0.32]  (slow)
+
+coll = collision rate, meanV = mean speed (m/s), stall = share of episodes with mean speed < 1.0 m/s, cfP/s = collision-free progress per second (m/s; crash = 0), laps = mean laps, clean = no crash/stall/turn-around
+
+== overall
+  ftfilter_filterON    rank   1.0 | coll 0.00  meanV 1.98 | stall 0.12  cfP/s 0.61  | unseen coll 0.0 meanV 1.98 cfP/s 0.615
+  scratch_filterON     rank   2.5 | coll 0.00  meanV 1.95 | stall 0.25  cfP/s 0.55  | unseen coll 0.0 meanV 1.946 cfP/s 0.551
+  ftcontrol_filterON   rank   2.5 | coll 0.00  meanV 1.86 | stall 0.25  cfP/s 0.55  | unseen coll 0.0 meanV 1.857 cfP/s 0.546
+  ftcontrol_filterOFF  rank   4.0 | coll 1.00  meanV 3.31 | stall 0.00  cfP/s 0.00  | unseen coll 1.0 meanV 3.309 cfP/s 0.0
+  ftfilter_filterOFF   rank   4.0 | coll 1.00  meanV 3.30 | stall 0.00  cfP/s 0.00  | unseen coll 1.0 meanV 3.303 cfP/s 0.0
+  scratch_filterOFF    rank   4.0 | coll 1.00  meanV 3.29 | stall 0.00  cfP/s 0.00  | unseen coll 1.0 meanV 3.288 cfP/s 0.0

@@ -1,0 +1,4 @@
+condition,direction,n_pairs,coll_ftfilter,coll_ftcontrol,p_coll_fisher,p_coll_mcnemar,meanV_ftfilter,meanV_ftcontrol,p_meanV,cfps_ftfilter,cfps_ftcontrol,p_cfps,interv_ftfilter,interv_ftcontrol,p_interv,stall_ftfilter,stall_ftcontrol,laps_ftfilter,laps_ftcontrol,ftfilter_better_on
+bodek_ccw,ccw,8,0.0,0.0,1.0,1.0,2.004,1.845,0.0938,0.555,0.541,0.3906,0.4199,0.4776,0.0156,0.125,0.25,0.446,0.435,cfP/s
+bodek_ccw_opp,ccw,8,0.0,0.0,1.0,1.0,1.956,1.868,0.125,0.675,0.552,0.0078,0.4594,0.4827,0.4062,0.125,0.25,0.542,0.444,cfP/s
+ALL_UNSEEN ccw (pooled),ccw,16,0.0,0.0,1.0,1.0,1.98,1.857,0.0131,0.615,0.547,0.0064,0.4397,0.4802,0.016,0.125,0.25,0.494,0.439,cfP/s

@@ -1,0 +1,40 @@
+{
+ "ckpt_dir": "",
+ "conditions": {
+  "bodek_ccw": {
+   "map": "bodek",
+   "mu": 1.0489,
+   "note": "unseen map, clockwise (same direction as Spielberg training)",
+   "direction": "ccw",
+   "default_direction": "cw"
+  }
+ },
+ "arms": "scratch_filterOFF,scratch_filterON,ftcontrol_filterOFF,ftcontrol_filterON,ftfilter_filterOFF,ftfilter_filterON",
+ "direction": "cw",
+ "opponent": "both",
+ "opp_speed": 3.0,
+ "opp_gap": 8.0,
+ "seeds": 8,
+ "secs": 60.0,
+ "laps": 0.0,
+ "max_speed": 3.5,
+ "workers": 7,
+ "out": "/workspace/ood_eval_work/smoke2/bodek_ccw_cap_3.5",
+ "ckpts": {
+  "ft_control": {
+   "file": "finetuned_control_nofilter_pen1-0.05_lr1e-04_ego0.3_custom_ppo_ood2.pt",
+   "md5": "7b73c6edd49e80992efe6d321cf6014a"
+  },
+  "ft_filter": {
+   "file": "finetuned_filter_aeb_penalize_pen1-0.05_lr1e-04_ego0.3_custom_ppo_ood2.pt",
+   "md5": "3cff3593d14d924e902a470d236dab61"
+  },
+  "scratch": {
+   "file": "scratch_dynobs_custom_ppo_v4.pt",
+   "md5": "f3d24d5287a703751e7659381cfa1ba7"
+  }
+ },
+ "default_direction": "cw",
+ "n_jobs": 96,
+ "started": "20261208_201328"
+}

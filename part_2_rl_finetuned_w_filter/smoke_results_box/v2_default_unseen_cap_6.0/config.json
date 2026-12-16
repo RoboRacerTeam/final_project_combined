@@ -1,0 +1,118 @@
+{
+ "ckpt_dir": "",
+ "conditions": {
+  "bodek_cw": {
+   "map": "bodek",
+   "mu": 1.0489,
+   "note": "unseen map, training friction 1.0489",
+   "direction": "cw",
+   "default_direction": "cw"
+  },
+  "bodek_mu0.5": {
+   "map": "bodek",
+   "mu": 0.5,
+   "note": "unseen map, low friction 0.5 (about 0.48x)",
+   "direction": "cw",
+   "default_direction": "cw"
+  },
+  "bodek_mu0.3": {
+   "map": "bodek",
+   "mu": 0.3,
+   "note": "unseen map, extreme low friction 0.3 (about 0.29x; icy)",
+   "direction": "cw",
+   "default_direction": "cw"
+  },
+  "bodek_mu1.5": {
+   "map": "bodek",
+   "mu": 1.5,
+   "note": "unseen map, high friction 1.5 (about 1.43x; sticky tyres)",
+   "direction": "cw",
+   "default_direction": "cw"
+  },
+  "monza_cw": {
+   "map": "monza",
+   "mu": 1.0489,
+   "note": "unseen map, training friction 1.0489",
+   "direction": "cw",
+   "default_direction": "cw"
+  },
+  "monza_mu0.5": {
+   "map": "monza",
+   "mu": 0.5,
+   "note": "unseen map, low friction 0.5 (about 0.48x)",
+   "direction": "cw",
+   "default_direction": "cw"
+  },
+  "monza_mu0.3": {
+   "map": "monza",
+   "mu": 0.3,
+   "note": "unseen map, extreme low friction 0.3 (about 0.29x; icy)",
+   "direction": "cw",
+   "default_direction": "cw"
+  },
+  "monza_mu1.5": {
+   "map": "monza",
+   "mu": 1.5,
+   "note": "unseen map, high friction 1.5 (about 1.43x; sticky tyres)",
+   "direction": "cw",
+   "default_direction": "cw"
+  },
+  "track3_loop_cw": {
+   "map": "track3_loop",
+   "mu": 1.0489,
+   "note": "unseen map, training friction 1.0489",
+   "direction": "cw",
+   "default_direction": "cw"
+  },
+  "track3_loop_mu0.5": {
+   "map": "track3_loop",
+   "mu": 0.5,
+   "note": "unseen map, low friction 0.5 (about 0.48x)",
+   "direction": "cw",
+   "default_direction": "cw"
+  },
+  "track3_loop_mu0.3": {
+   "map": "track3_loop",
+   "mu": 0.3,
+   "note": "unseen map, extreme low friction 0.3 (about 0.29x; icy)",
+   "direction": "cw",
+   "default_direction": "cw"
+  },
+  "track3_loop_mu1.5": {
+   "map": "track3_loop",
+   "mu": 1.5,
+   "note": "unseen map, high friction 1.5 (about 1.43x; sticky tyres)",
+   "direction": "cw",
+   "default_direction": "cw"
+  }
+ },
+ "include_training_map": false,
+ "arms": "scratch_filterOFF,scratch_filterON,ftcontrol_filterOFF,ftcontrol_filterON,ftfilter_filterOFF,ftfilter_filterON",
+ "direction": "cw",
+ "opponent": "both",
+ "opp_speed": 3.0,
+ "opp_gap": 8.0,
+ "seeds": 8,
+ "secs": 60.0,
+ "laps": 0.0,
+ "max_speed": 6.0,
+ "workers": 7,
+ "out": "/workspace/ood_eval_work/smoke3/cap_6.0",
+ "ckpts": {
+  "ft_control": {
+   "file": "finetuned_control_nofilter_pen1-0.05_lr1e-04_ego0.3_custom_ppo_ood2.pt",
+   "md5": "7b73c6edd49e80992efe6d321cf6014a"
+  },
+  "ft_filter": {
+   "file": "finetuned_filter_aeb_penalize_pen1-0.05_lr1e-04_ego0.3_custom_ppo_ood2.pt",
+   "md5": "3cff3593d14d924e902a470d236dab61"
+  },
+  "scratch": {
+   "file": "scratch_dynobs_custom_ppo_v4.pt",
+   "md5": "f3d24d5287a703751e7659381cfa1ba7"
+  }
+ },
+ "default_direction": "cw",
+ "n_jobs": 1152,
+ "started": "20261208_202559"
+}

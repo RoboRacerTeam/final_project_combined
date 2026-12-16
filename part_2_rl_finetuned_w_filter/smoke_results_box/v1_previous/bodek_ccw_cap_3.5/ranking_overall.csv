@@ -1,0 +1,7 @@
+arm,mean_rank,collision_rate,mean_speed,stall_rate,cf_progress_per_s,mean_laps,unseen_collision_rate,unseen_mean_speed,unseen_cf_progress_per_s,n_conditions
+ftfilter_filterON,1.0,0.0,1.98,0.125,0.615,0.494,0.0,1.98,0.615,2
+scratch_filterON,2.5,0.0,1.946,0.25,0.551,0.443,0.0,1.946,0.551,2
+ftcontrol_filterON,2.5,0.0,1.857,0.25,0.546,0.44,0.0,1.857,0.546,2
+ftcontrol_filterOFF,4.0,1.0,3.309,0.0,0.0,0.397,1.0,3.309,0.0,2
+ftfilter_filterOFF,4.0,1.0,3.303,0.0,0.0,0.427,1.0,3.303,0.0,2
+scratch_filterOFF,4.0,1.0,3.288,0.0,0.0,0.403,1.0,3.288,0.0,2

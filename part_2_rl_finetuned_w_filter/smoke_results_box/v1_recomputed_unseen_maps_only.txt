@@ -1,0 +1,64 @@
+
+######## cap cap_6.0: unseen maps only (solo + 1 opponent), no Spielberg
+group             arm                    n  coll  meanV stall  cfP/s    AEB
+bodek_cw          scratch_filterOFF     16 0.500   5.00  0.00   2.49  0.000
+bodek_cw          scratch_filterON      16 0.438   4.23  0.12   1.77  0.255
+bodek_cw          ftcontrol_filterOFF   16 0.938   4.92  0.00   0.01  0.000
+bodek_cw          ftcontrol_filterON    16 0.688   3.99  0.12   0.04  0.288
+bodek_cw          ftfilter_filterOFF    16 0.938   4.82  0.00   0.01  0.000
+bodek_cw          ftfilter_filterON     16 0.750   4.52  0.00   0.12  0.158
+monza_cw          scratch_filterOFF     16 0.750   5.78  0.00   1.50  0.000
+monza_cw          scratch_filterON      16 0.312   5.59  0.00   4.08  0.085
+monza_cw          ftcontrol_filterOFF   16 0.812   5.83  0.00   1.12  0.000
+monza_cw          ftcontrol_filterON    16 0.188   5.63  0.00   4.83  0.080
+monza_cw          ftfilter_filterOFF    16 0.625   5.79  0.00   2.25  0.000
+monza_cw          ftfilter_filterON     16 0.188   5.67  0.00   4.81  0.064
+track3_loop_cw    scratch_filterOFF     16 1.000   2.87  0.12   0.00  0.000
+track3_loop_cw    scratch_filterON      16 0.750   2.80  0.25   0.00  0.380
+track3_loop_cw    ftcontrol_filterOFF   16 1.000   3.17  0.12   0.00  0.000
+track3_loop_cw    ftcontrol_filterON    16 0.750   3.15  0.25   0.00  0.411
+track3_loop_cw    ftfilter_filterOFF    16 1.000   2.94  0.00   0.00  0.000
+track3_loop_cw    ftfilter_filterON     16 0.750   3.15  0.25   0.00  0.398
+ALL_UNSEEN_MAPS   scratch_filterOFF     48 0.750   4.55  0.04   1.33  0.000
+ALL_UNSEEN_MAPS   scratch_filterON      48 0.500   4.21  0.12   1.95  0.240
+ALL_UNSEEN_MAPS   ftcontrol_filterOFF   48 0.917   4.64  0.04   0.38  0.000
+ALL_UNSEEN_MAPS   ftcontrol_filterON    48 0.542   4.26  0.12   1.62  0.260
+ALL_UNSEEN_MAPS   ftfilter_filterOFF    48 0.854   4.52  0.00   0.75  0.000
+ALL_UNSEEN_MAPS   ftfilter_filterON     48 0.562   4.45  0.08   1.65  0.207
+  PRIMARY FT-filter ON (F) vs FT-control ON (C), paired by start position (and opponent setting):
+   bodek_cw         n= 16 coll 0.75/0.69 (McNemar p=1.000, Fisher p=1.000) | meanV 4.52/3.99 (p=0.294) | cfP/s 0.12/0.04 (p=0.375) | stall 0.00/0.12 | AEB 0.158/0.288 (p=0.164)
+   monza_cw         n= 16 coll 0.19/0.19 (McNemar p=1.000, Fisher p=1.000) | meanV 5.67/5.63 (p=0.770) | cfP/s 4.81/4.83 (p=0.994) | stall 0.00/0.00 | AEB 0.064/0.080 (p=0.501)
+   track3_loop_cw   n= 16 coll 0.75/0.75 (McNemar p=1.000, Fisher p=1.000) | meanV 3.15/3.15 (p=0.936) | cfP/s 0.00/0.00 (p=1.000) | stall 0.25/0.25 | AEB 0.398/0.411 (p=0.303)
+   ALL_UNSEEN_MAPS  n= 48 coll 0.56/0.54 (McNemar p=1.000, Fisher p=1.000) | meanV 4.45/4.26 (p=0.297) | cfP/s 1.65/1.62 (p=0.836) | stall 0.08/0.12 | AEB 0.207/0.260 (p=0.142)
+
+######## cap cap_3.5: unseen maps only (solo + 1 opponent), no Spielberg
+group             arm                    n  coll  meanV stall  cfP/s    AEB
+bodek_cw          scratch_filterOFF     16 1.000   3.19  0.00   0.00  0.000
+bodek_cw          scratch_filterON      16 0.188   1.88  0.19   0.33  0.478
+bodek_cw          ftcontrol_filterOFF   16 1.000   3.24  0.00   0.00  0.000
+bodek_cw          ftcontrol_filterON    16 0.000   1.67  0.12   0.49  0.535
+bodek_cw          ftfilter_filterOFF    16 1.000   3.32  0.00   0.00  0.000
+bodek_cw          ftfilter_filterON     16 0.125   2.17  0.06   0.38  0.396
+monza_cw          scratch_filterOFF     16 0.250   3.47  0.00   2.65  0.000
+monza_cw          scratch_filterON      16 0.125   3.35  0.00   2.81  0.052
+monza_cw          ftcontrol_filterOFF   16 0.250   3.47  0.00   2.65  0.000
+monza_cw          ftcontrol_filterON    16 0.062   3.39  0.00   3.13  0.039
+monza_cw          ftfilter_filterOFF    16 0.250   3.47  0.00   2.65  0.000
+monza_cw          ftfilter_filterON     16 0.000   3.41  0.00   3.40  0.040
+track3_loop_cw    scratch_filterOFF     16 1.000   2.55  0.12   0.00  0.000
+track3_loop_cw    scratch_filterON      16 0.438   1.28  0.44   0.05  0.601
+track3_loop_cw    ftcontrol_filterOFF   16 1.000   2.67  0.12   0.00  0.000
+track3_loop_cw    ftcontrol_filterON    16 0.625   1.76  0.38   0.01  0.489
+track3_loop_cw    ftfilter_filterOFF    16 1.000   2.70  0.00   0.00  0.000
+track3_loop_cw    ftfilter_filterON     16 0.375   1.72  0.38   0.47  0.491
+ALL_UNSEEN_MAPS   scratch_filterOFF     48 0.750   3.07  0.04   0.88  0.000
+ALL_UNSEEN_MAPS   scratch_filterON      48 0.250   2.17  0.21   1.07  0.377
+ALL_UNSEEN_MAPS   ftcontrol_filterOFF   48 0.750   3.13  0.04   0.88  0.000
+ALL_UNSEEN_MAPS   ftcontrol_filterON    48 0.229   2.27  0.17   1.21  0.354
+ALL_UNSEEN_MAPS   ftfilter_filterOFF    48 0.750   3.17  0.00   0.88  0.000
+ALL_UNSEEN_MAPS   ftfilter_filterON     48 0.167   2.43  0.15   1.42  0.309
+  PRIMARY FT-filter ON (F) vs FT-control ON (C), paired by start position (and opponent setting):
+   bodek_cw         n= 16 coll 0.12/0.00 (McNemar p=0.500, Fisher p=0.484) | meanV 2.17/1.67 (p=0.029) | cfP/s 0.38/0.49 (p=0.062) | stall 0.06/0.12 | AEB 0.396/0.535 (p=0.037)
+   monza_cw         n= 16 coll 0.00/0.06 (McNemar p=1.000, Fisher p=1.000) | meanV 3.41/3.39 (p=0.809) | cfP/s 3.40/3.13 (p=0.237) | stall 0.00/0.00 | AEB 0.040/0.039 (p=0.703)
+   track3_loop_cw   n= 16 coll 0.38/0.62 (McNemar p=0.125, Fisher p=0.289) | meanV 1.72/1.76 (p=0.808) | cfP/s 0.47/0.01 (p=0.031) | stall 0.38/0.38 | AEB 0.491/0.489 (p=0.938)
+   ALL_UNSEEN_MAPS  n= 48 coll 0.17/0.23 (McNemar p=0.453, Fisher p=0.609) | meanV 2.43/2.27 (p=0.130) | cfP/s 1.42/1.21 (p=0.059) | stall 0.15/0.17 | AEB 0.309/0.354 (p=0.127)
