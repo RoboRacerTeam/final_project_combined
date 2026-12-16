@@ -1,0 +1,13 @@
+condition,direction,arm,n,collision_rate,coll_ci95,wall_rate,opp_coll_rate,mean_speed,stall_rate,cf_progress_per_s,stopped_end_rate,wrong_way_rate,clean_rate,mean_laps,lap_done_rate,avg_progress_speed,intervention_rate,mean_time_s,slow_flag,rank
+bodek_ccw,ccw,ftcontrol_filterOFF,8,0.875,"[0.53, 0.98]",0.875,0.0,5.144,0.0,0.095,0.0,0.125,0.0,0.295,0.0,4.239,0.0,4.9,0,3
+bodek_ccw,ccw,ftcontrol_filterON,8,0.625,"[0.31, 0.86]",0.625,0.0,4.754,0.125,0.121,0.125,0.25,0.0,0.345,0.0,3.849,0.1317,6.5,0,2
+bodek_ccw,ccw,ftfilter_filterOFF,8,1.0,"[0.68, 1.00]",1.0,0.0,5.072,0.0,0.0,0.0,0.0,0.0,0.26,0.0,4.202,0.0,4.3,0,5
+bodek_ccw,ccw,ftfilter_filterON,8,0.625,"[0.31, 0.86]",0.625,0.0,4.712,0.0,0.046,0.125,0.25,0.0,0.235,0.0,3.013,0.1249,6.3,0,4
+bodek_ccw,ccw,scratch_filterOFF,8,1.0,"[0.68, 1.00]",1.0,0.0,5.091,0.0,0.0,0.0,0.0,0.0,0.291,0.0,4.225,0.0,4.7,0,5
+bodek_ccw,ccw,scratch_filterON,8,0.625,"[0.31, 0.86]",0.625,0.0,4.057,0.125,0.152,0.375,0.0,0.0,0.296,0.0,3.159,0.2602,7.2,0,1
+bodek_ccw_opp,ccw,ftcontrol_filterOFF,8,0.875,"[0.53, 0.98]",0.75,0.125,5.021,0.0,0.05,0.0,0.125,0.0,0.198,0.0,3.755,0.0,4.0,0,3
+bodek_ccw_opp,ccw,ftcontrol_filterON,8,0.625,"[0.31, 0.86]",0.5,0.125,4.525,0.125,0.05,0.125,0.25,0.0,0.233,0.0,3.085,0.208,5.5,0,3
+bodek_ccw_opp,ccw,ftfilter_filterOFF,8,0.625,"[0.31, 0.86]",0.5,0.125,4.965,0.0,0.054,0.0,0.375,0.0,0.172,0.0,3.348,0.0,3.9,0,3
+bodek_ccw_opp,ccw,ftfilter_filterON,8,0.625,"[0.31, 0.86]",0.5,0.125,4.997,0.0,0.055,0.0,0.375,0.0,0.178,0.0,2.985,0.0896,4.3,0,1
+bodek_ccw_opp,ccw,scratch_filterOFF,8,1.0,"[0.68, 1.00]",1.0,0.0,4.956,0.0,0.0,0.0,0.0,0.0,0.254,0.0,3.921,0.0,4.6,0,6
+bodek_ccw_opp,ccw,scratch_filterON,8,0.625,"[0.31, 0.86]",0.5,0.125,4.021,0.125,0.056,0.25,0.125,0.0,0.234,0.0,2.548,0.2851,6.7,0,1

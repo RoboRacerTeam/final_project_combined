@@ -1,0 +1,158 @@
+##### cap_6.0
+
+######## PRIMARY: FT-filter + filter ON  vs  FT-control + filter ON  (same FT budget; paired by start position)
+condition                  dir   n |    coll F/C  p_McN  p_Fis |   meanV F/C      p |   cfP/s F/C      p |    interv F/C      p |   stall F/C | F better on
+bodek_cw                    cw   8 |  0.88/0.88   1.000  1.000 |  5.04/4.48   0.539 |  0.16/0.00   1.000 |  0.059/0.176   0.422 |  0.00/0.12  | cfP/s
+bodek_cw_opp                cw   8 |  0.62/0.50   1.000  1.000 |  4.01/3.50   0.539 |  0.09/0.07   0.750 |  0.257/0.401   0.320 |  0.00/0.12  | cfP/s
+monza_cw                    cw   8 |  0.00/0.12   1.000  1.000 |  5.94/5.92   0.352 |  5.99/5.24   0.250 |  0.007/0.012   0.078 |  0.00/0.00  | cfP/s+coll
+monza_cw_opp                cw   8 |  0.38/0.25   1.000  1.000 |  5.41/5.34   0.758 |  3.63/4.43   0.500 |  0.120/0.148   0.508 |  0.00/0.00  | -
+spielberg_mu0.3             cw   8 |  1.00/1.00   1.000  1.000 |  5.52/5.54   0.844 |  0.00/0.00   1.000 |  0.018/0.006   0.250 |  0.00/0.00  | -
+spielberg_mu0.3_opp         cw   8 |  1.00/1.00   1.000  1.000 |  5.36/4.92   0.125 |  0.00/0.00   1.000 |  0.079/0.124   0.422 |  0.00/0.00  | -
+spielberg_mu0.5             cw   8 |  0.75/0.00   0.031  0.007 |  5.90/5.95   0.023 |  1.48/5.95   0.008 |  0.004/0.002   0.055 |  0.00/0.00  | -
+spielberg_mu0.5_opp         cw   8 |  0.75/0.12   0.062  0.041 |  5.46/5.61   0.156 |  1.48/5.12   0.031 |  0.096/0.063   0.039 |  0.00/0.00  | -
+spielberg_mu1.5             cw   8 |  0.75/0.00   0.031  0.007 |  5.88/5.96   0.023 |  1.51/6.04   0.023 |  0.006/0.002   0.203 |  0.00/0.00  | -
+spielberg_mu1.5_opp         cw   8 |  0.75/0.12   0.062  0.041 |  5.58/5.72   0.070 |  1.47/5.18   0.062 |  0.075/0.051   0.086 |  0.00/0.00  | -
+spielberg_nominal           cw   8 |  0.25/0.00   0.500  0.467 |  5.94/5.96   0.188 |  4.51/6.02   0.016 |  0.002/0.001   0.375 |  0.00/0.00  | -
+spielberg_nominal_opp       cw   8 |  0.12/0.12   1.000  1.000 |  5.68/5.71   0.641 |  5.14/5.17   0.531 |  0.056/0.056   0.969 |  0.00/0.00  | -
+track3_loop_cw              cw   8 |  0.75/0.75   1.000  1.000 |  3.43/3.31   0.406 |  0.00/0.00   1.000 |  0.354/0.375   0.312 |  0.25/0.25  | -
+track3_loop_cw_opp          cw   8 |  0.75/0.75   1.000  1.000 |  2.88/2.99   0.188 |  0.00/0.00   1.000 |  0.441/0.447   0.750 |  0.25/0.25  | -
+ALL_UNSEEN cw (pooled)          96 |  0.70/0.46   0.000  0.001 |  5.03/4.94   0.302 |  1.32/2.67   0.000 |  0.127/0.150   0.198 |  0.04/0.06  | -
+F = FT-filter, C = FT-control (both with the runtime AEB filter ON). coll = collision rate, meanV = mean speed m/s, cfP/s = collision-free progress per second, interv = share of decisions where the AEB lowered the speed, stall = share of episodes with mean speed < 1.0 m/s. p: two-sided exact tests (McNemar / Fisher for collisions, paired sign-flip permutation for the rest). With few start positions p-values cannot get small (n=4 -> min p 0.125).
+
+######## all arms per condition
+
+== bodek_cw   [direction: cw]
+rank arm                    n |  coll  meanV | stall  cfP/s   laps wrong clean interv  coll CI95
+   4 ftcontrol_filterOFF    8 |  1.00   5.00 |  0.00   0.00   0.40  0.00  0.00  0.000  [0.68, 1.00]
+   4 ftcontrol_filterON     8 |  0.88   4.48 |  0.12   0.00   0.42  0.00  0.00  0.176  [0.53, 0.98]
+   4 ftfilter_filterOFF     8 |  1.00   4.89 |  0.00   0.00   0.50  0.00  0.00  0.000  [0.68, 1.00]
+   3 ftfilter_filterON      8 |  0.88   5.04 |  0.00   0.16   0.70  0.00  0.00  0.059  [0.53, 0.98]
+   1 scratch_filterOFF      8 |  0.38   5.07 |  0.00   3.56   2.91  0.00  0.62  0.000  [0.14, 0.69]
+   2 scratch_filterON       8 |  0.38   4.72 |  0.12   2.81   2.44  0.00  0.50  0.152  [0.14, 0.69]
+
+== bodek_cw_opp   [direction: cw]
+rank arm                    n |  coll  meanV | stall  cfP/s   laps wrong clean interv  coll CI95
+   5 ftcontrol_filterOFF    8 |  0.88   4.83 |  0.00   0.03   0.19  0.12  0.00  0.000  [0.53, 0.98]
+   4 ftcontrol_filterON     8 |  0.50   3.50 |  0.12   0.07   0.27  0.12  0.00  0.401  [0.22, 0.78]
+   5 ftfilter_filterOFF     8 |  0.88   4.74 |  0.00   0.03   0.20  0.12  0.00  0.000  [0.53, 0.98]
+   3 ftfilter_filterON      8 |  0.62   4.01 |  0.00   0.09   0.29  0.12  0.00  0.257  [0.31, 0.86]
+   1 scratch_filterOFF      8 |  0.62   4.93 |  0.00   1.43   1.25  0.12  0.25  0.000  [0.31, 0.86]
+   2 scratch_filterON       8 |  0.50   3.74 |  0.12   0.74   1.44  0.00  0.12  0.358  [0.22, 0.78]
+
+== monza_cw   [direction: cw]
+rank arm                    n |  coll  meanV | stall  cfP/s   laps wrong clean interv  coll CI95
+   5 ftcontrol_filterOFF    8 |  0.75   5.89 |  0.00   1.50   0.50  0.00  0.25  0.000  [0.41, 0.93]
+   2 ftcontrol_filterON     8 |  0.12   5.92 |  0.00   5.24   0.74  0.00  0.88  0.012  [0.02, 0.47]
+   4 ftfilter_filterOFF     8 |  0.62   5.91 |  0.00   2.25   0.54  0.00  0.38  0.000  [0.31, 0.86]
+   1 ftfilter_filterON      8 |  0.00   5.94 |  0.00   5.99   0.81  0.00  1.00  0.007  [0.00, 0.32]
+   5 scratch_filterOFF      8 |  0.75   5.89 |  0.00   1.50   0.50  0.00  0.25  0.000  [0.41, 0.93]
+   3 scratch_filterON       8 |  0.12   5.89 |  0.00   5.22   0.72  0.00  0.88  0.018  [0.02, 0.47]
+
+== monza_cw_opp   [direction: cw]
+rank arm                    n |  coll  meanV | stall  cfP/s   laps wrong clean interv  coll CI95
+   6 ftcontrol_filterOFF    8 |  0.88   5.77 |  0.00   0.75   0.45  0.00  0.12  0.000  [0.53, 0.98]
+   1 ftcontrol_filterON     8 |  0.25   5.34 |  0.00   4.43   0.61  0.00  0.75  0.148  [0.07, 0.59]
+   4 ftfilter_filterOFF     8 |  0.62   5.68 |  0.00   2.25   0.44  0.00  0.38  0.000  [0.31, 0.86]
+   2 ftfilter_filterON      8 |  0.38   5.41 |  0.00   3.63   0.58  0.00  0.62  0.120  [0.14, 0.69]
+   5 scratch_filterOFF      8 |  0.75   5.67 |  0.00   1.50   0.43  0.00  0.25  0.000  [0.41, 0.93]
+   3 scratch_filterON       8 |  0.50   5.30 |  0.00   2.94   0.58  0.00  0.50  0.152  [0.22, 0.78]
+
+== spielberg_mu0.3   [direction: cw]
+rank arm                    n |  coll  meanV | stall  cfP/s   laps wrong clean interv  coll CI95
+   2 ftcontrol_filterOFF    8 |  1.00   5.55 |  0.00   0.00   0.15  0.00  0.00  0.000  [0.68, 1.00]
+   2 ftcontrol_filterON     8 |  1.00   5.54 |  0.00   0.00   0.15  0.00  0.00  0.006  [0.68, 1.00]
+   1 ftfilter_filterOFF     8 |  0.88   5.61 |  0.00   0.73   0.27  0.00  0.12  0.000  [0.53, 0.98]
+   2 ftfilter_filterON      8 |  1.00   5.52 |  0.00   0.00   0.16  0.00  0.00  0.018  [0.68, 1.00]
+   2 scratch_filterOFF      8 |  1.00   5.41 |  0.00   0.00   0.17  0.00  0.00  0.000  [0.68, 1.00]
+   2 scratch_filterON       8 |  1.00   5.41 |  0.00   0.00   0.17  0.00  0.00  0.000  [0.68, 1.00]
+
+== spielberg_mu0.3_opp   [direction: cw]
+rank arm                    n |  coll  meanV | stall  cfP/s   laps wrong clean interv  coll CI95
+   1 ftcontrol_filterOFF    8 |  1.00   5.28 |  0.00   0.00   0.10  0.00  0.00  0.000  [0.68, 1.00]
+   1 ftcontrol_filterON     8 |  1.00   4.92 |  0.00   0.00   0.13  0.00  0.00  0.124  [0.68, 1.00]
+   1 ftfilter_filterOFF     8 |  1.00   5.48 |  0.00   0.00   0.16  0.00  0.00  0.000  [0.68, 1.00]
+   1 ftfilter_filterON      8 |  1.00   5.36 |  0.00   0.00   0.23  0.00  0.00  0.079  [0.68, 1.00]
+   1 scratch_filterOFF      8 |  1.00   5.27 |  0.00   0.00   0.10  0.00  0.00  0.000  [0.68, 1.00]
+   1 scratch_filterON       8 |  1.00   5.15 |  0.00   0.00   0.12  0.00  0.00  0.077  [0.68, 1.00]
+
+== spielberg_mu0.5   [direction: cw]
+rank arm                    n |  coll  meanV | stall  cfP/s   laps wrong clean interv  coll CI95
+   1 ftcontrol_filterOFF    8 |  0.00   5.95 |  0.00   5.95   1.04  0.00  1.00  0.000  [0.00, 0.32]
+   1 ftcontrol_filterON     8 |  0.00   5.95 |  0.00   5.95   1.04  0.00  1.00  0.002  [0.00, 0.32]
+   4 ftfilter_filterOFF     8 |  0.00   5.95 |  0.00   5.94   1.04  0.00  1.00  0.000  [0.00, 0.32]
+   6 ftfilter_filterON      8 |  0.75   5.90 |  0.00   1.48   0.71  0.00  0.25  0.004  [0.41, 0.93]
+   1 scratch_filterOFF      8 |  0.00   5.95 |  0.00   5.95   1.04  0.00  1.00  0.000  [0.00, 0.32]
+   4 scratch_filterON       8 |  0.00   5.94 |  0.00   5.94   1.04  0.00  1.00  0.003  [0.00, 0.32]
+
+== spielberg_mu0.5_opp   [direction: cw]
+rank arm                    n |  coll  meanV | stall  cfP/s   laps wrong clean interv  coll CI95
+   5 ftcontrol_filterOFF    8 |  0.38   5.70 |  0.00   3.72   0.67  0.00  0.62  0.000  [0.14, 0.69]
+   2 ftcontrol_filterON     8 |  0.12   5.61 |  0.00   5.12   0.90  0.00  0.88  0.063  [0.02, 0.47]
+   3 ftfilter_filterOFF     8 |  0.25   5.79 |  0.00   4.46   0.79  0.00  0.75  0.000  [0.07, 0.59]
+   6 ftfilter_filterON      8 |  0.75   5.46 |  0.00   1.48   0.62  0.00  0.25  0.096  [0.41, 0.93]
+   3 scratch_filterOFF      8 |  0.25   5.79 |  0.00   4.46   0.79  0.00  0.75  0.000  [0.07, 0.59]
+   1 scratch_filterON       8 |  0.00   5.82 |  0.00   5.82   1.02  0.00  1.00  0.033  [0.00, 0.32]
+
+== spielberg_mu1.5   [direction: cw]
+rank arm                    n |  coll  meanV | stall  cfP/s   laps wrong clean interv  coll CI95
+   1 ftcontrol_filterOFF    8 |  0.00   5.96 |  0.00   6.04   1.06  0.00  1.00  0.000  [0.00, 0.32]
+   1 ftcontrol_filterON     8 |  0.00   5.96 |  0.00   6.04   1.06  0.00  1.00  0.002  [0.00, 0.32]
+   6 ftfilter_filterOFF     8 |  0.88   5.81 |  0.00   0.76   0.45  0.00  0.12  0.000  [0.53, 0.98]
+   5 ftfilter_filterON      8 |  0.75   5.88 |  0.00   1.51   0.57  0.00  0.25  0.006  [0.41, 0.93]
+   1 scratch_filterOFF      8 |  0.00   5.96 |  0.00   6.04   1.06  0.00  1.00  0.000  [0.00, 0.32]
+   1 scratch_filterON       8 |  0.00   5.96 |  0.00   6.04   1.06  0.00  1.00  0.001  [0.00, 0.32]
+
+== spielberg_mu1.5_opp   [direction: cw]
+rank arm                    n |  coll  meanV | stall  cfP/s   laps wrong clean interv  coll CI95
+   3 ftcontrol_filterOFF    8 |  0.25   5.79 |  0.00   4.53   0.80  0.00  0.75  0.000  [0.07, 0.59]
+   2 ftcontrol_filterON     8 |  0.12   5.72 |  0.00   5.18   0.91  0.00  0.88  0.051  [0.02, 0.47]
+   6 ftfilter_filterOFF     8 |  0.88   5.74 |  0.00   0.76   0.44  0.00  0.12  0.000  [0.53, 0.98]
+   5 ftfilter_filterON      8 |  0.75   5.58 |  0.00   1.47   0.59  0.00  0.25  0.075  [0.41, 0.93]
+   4 scratch_filterOFF      8 |  0.50   5.69 |  0.00   3.02   0.63  0.00  0.50  0.000  [0.22, 0.78]
+   1 scratch_filterON       8 |  0.00   5.84 |  0.00   5.92   1.03  0.00  1.00  0.030  [0.00, 0.32]
+
+== spielberg_nominal   [direction: cw]
+rank arm                    n |  coll  meanV | stall  cfP/s   laps wrong clean interv  coll CI95
+   1 ftcontrol_filterOFF    8 |  0.00   5.96 |  0.00   6.03   1.05  0.00  1.00  0.000  [0.00, 0.32]
+   3 ftcontrol_filterON     8 |  0.00   5.96 |  0.00   6.02   1.05  0.00  1.00  0.001  [0.00, 0.32]
+   5 ftfilter_filterOFF     8 |  0.25   5.95 |  0.00   4.51   0.90  0.00  0.75  0.000  [0.07, 0.59]
+   5 ftfilter_filterON      8 |  0.25   5.94 |  0.00   4.51   0.87  0.00  0.75  0.002  [0.07, 0.59]
+   1 scratch_filterOFF      8 |  0.00   5.96 |  0.00   6.03   1.05  0.00  1.00  0.000  [0.00, 0.32]
+   3 scratch_filterON       8 |  0.00   5.95 |  0.00   6.02   1.05  0.00  1.00  0.001  [0.00, 0.32]
+
+== spielberg_nominal_opp   [direction: cw]
+rank arm                    n |  coll  meanV | stall  cfP/s   laps wrong clean interv  coll CI95
+   4 ftcontrol_filterOFF    8 |  0.25   5.79 |  0.00   4.52   0.80  0.00  0.75  0.000  [0.07, 0.59]
+   2 ftcontrol_filterON     8 |  0.12   5.71 |  0.00   5.17   0.91  0.00  0.88  0.056  [0.02, 0.47]
+   6 ftfilter_filterOFF     8 |  0.75   5.77 |  0.00   1.50   0.63  0.00  0.25  0.000  [0.41, 0.93]
+   3 ftfilter_filterON      8 |  0.12   5.68 |  0.00   5.14   0.91  0.00  0.88  0.056  [0.02, 0.47]
+   5 scratch_filterOFF      8 |  0.38   5.69 |  0.00   3.76   0.67  0.00  0.62  0.000  [0.14, 0.69]
+   1 scratch_filterON       8 |  0.00   5.84 |  0.00   5.91   1.03  0.00  1.00  0.029  [0.00, 0.32]
+
+== track3_loop_cw   [direction: cw]
+rank arm                    n |  coll  meanV | stall  cfP/s   laps wrong clean interv  coll CI95
+   1 ftcontrol_filterOFF    8 |  1.00   3.19 |  0.12   0.00   0.13  0.00  0.00  0.000  [0.68, 1.00]
+   1 ftcontrol_filterON     8 |  0.75   3.31 |  0.25   0.00   0.29  0.00  0.00  0.375  [0.41, 0.93]
+   1 ftfilter_filterOFF     8 |  1.00   2.95 |  0.00   0.00   0.04  0.00  0.00  0.000  [0.68, 1.00]
+   1 ftfilter_filterON      8 |  0.75   3.43 |  0.25   0.00   0.57  0.00  0.00  0.354  [0.41, 0.93]
+   1 scratch_filterOFF      8 |  1.00   2.88 |  0.12   0.00   0.04  0.00  0.00  0.000  [0.68, 1.00]
+   1 scratch_filterON       8 |  0.75   2.88 |  0.25   0.00   0.13  0.00  0.00  0.366  [0.41, 0.93]
+
+== track3_loop_cw_opp   [direction: cw]
+rank arm                    n |  coll  meanV | stall  cfP/s   laps wrong clean interv  coll CI95
+   1 ftcontrol_filterOFF    8 |  1.00   3.14 |  0.12   0.00   0.06  0.00  0.00  0.000  [0.68, 1.00]
+   1 ftcontrol_filterON     8 |  0.75   2.99 |  0.25   0.00   0.16  0.00  0.00  0.447  [0.41, 0.93]
+   1 ftfilter_filterOFF     8 |  1.00   2.94 |  0.00   0.00   0.04  0.00  0.00  0.000  [0.68, 1.00]
+   1 ftfilter_filterON      8 |  0.75   2.88 |  0.25   0.00   0.20  0.00  0.00  0.441  [0.41, 0.93]
+   1 scratch_filterOFF      8 |  1.00   2.86 |  0.12   0.00   0.04  0.00  0.00  0.000  [0.68, 1.00]
+   1 scratch_filterON       8 |  0.75   2.73 |  0.25   0.00   0.12  0.00  0.00  0.394  [0.41, 0.93]
+
+coll = collision rate, meanV = mean speed (m/s), stall = share of episodes with mean speed < 1.0 m/s, cfP/s = collision-free progress per second (m/s; crash = 0), laps = mean laps, clean = no crash/stall/turn-around
+
+== overall
+  scratch_filterON     rank 1.857 | coll 0.36  meanV 5.08 | stall 0.05  cfP/s 3.38  | unseen coll 0.417 meanV 4.948 cfP/s 2.953
+  ftcontrol_filterON   rank 1.929 | coll 0.40  meanV 5.06 | stall 0.05  cfP/s 3.09  | unseen coll 0.458 meanV 4.936 cfP/s 2.668
+  scratch_filterOFF    rank 2.286 | coll 0.55  meanV 5.22 | stall 0.02  cfP/s 2.66  | unseen coll 0.604 meanV 5.114 cfP/s 2.288
+  ftcontrol_filterOFF  rank 2.857 | coll 0.60  meanV 5.27 | stall 0.02  cfP/s 2.36  | unseen coll 0.677 meanV 5.172 cfP/s 1.877
+  ftfilter_filterON    rank 3.143 | coll 0.62  meanV 5.14 | stall 0.04  cfP/s 1.82  | unseen coll 0.698 meanV 5.035 cfP/s 1.319
+  ftfilter_filterOFF   rank 3.643 | coll 0.71  meanV 5.23 | stall 0.00  cfP/s 1.66  | unseen coll 0.75 meanV 5.124 cfP/s 1.431
