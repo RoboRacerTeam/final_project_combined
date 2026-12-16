@@ -1,0 +1,25 @@
+# MPPI config for the RL training env. Based on the team's mppi/config/levine.yaml;
+# changed only where the race needs it (marked).
+NX: 4
+NU: 2
+T: 1024
+H: 18
+DT: 0.05               # MPPI runs at 20 Hz in the env
+INTEGRATOR: "euler"
+
+LAMBDA: 0.05
+U_STD: [0.5, 0.25]
+Q: [5.0, 5.0, 1.0, 1.0]
+Qf: [5.0, 5.0, 1.0, 1.0]
+R: [0.01, 0.01]
+Rd: [0.01, 3.0]
+
+WB: 0.33
+MIN_STEER: -0.4189
+MAX_STEER: 0.4189
+MIN_ACCEL: -7.0        # changed (was -2.0): attack mode brakes at up to 7 m/s^2
+MAX_ACCEL: 4.0         # changed (was 2.0)
+MIN_SPEED: 0.0         # must be 0 so the car can stop for the obstacle test
+MAX_SPEED: 6.0         # changed (was 3.0): = TacticalConfig.v_max
+VISUALIZE: False
+SIM: True

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+runs/
+recordings/
+*.engine
+sim_*.yaml

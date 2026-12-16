@@ -1,0 +1,12 @@
+numpy
+scipy
+pyyaml
+gymnasium
+stable-baselines3
+sb3-contrib
+torch
+opencv-python
+cvxpy
+numba
+pillow
+matplotlib
