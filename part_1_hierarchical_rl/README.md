@@ -7,7 +7,7 @@ project, Fall 2026, Team 14. Report: [PDF](docs/report.pdf)
 
 <p align="center">
 <b>Isabella Huang</b><br>
-<a href="https://github.com/IzzyHuang215">GitHub</a> · ihuangg@engineering.upenn.edu · <a href="www.linkedin.com/in/ihuangg">LinkedIn</a> · <a href="https://izzyhuang.com">Website</a>
+<a href="https://github.com/IzzyHuang215">GitHub</a> · ihuangg@engineering.upenn.edu · <a href="https://www.linkedin.com/in/ihuangg">LinkedIn</a> · <a href="https://izzyhuang.com">Website</a>
 </p>
 
 <p align="center">
